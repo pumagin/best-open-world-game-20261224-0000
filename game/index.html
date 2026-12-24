@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale of the Five Beacons — an open world adventure</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<div id="hurt-vignette"></div>
+
+<div id="hud">
+  <div id="status-panel" class="panel">
+    <div id="level-badge">Keeper Lv 1</div>
+    <div class="bar-label">Health</div>
+    <div class="bar"><div id="health-fill"></div></div>
+    <div class="bar-label">Stamina</div>
+    <div class="bar stamina"><div id="stamina-fill"></div></div>
+    <div id="inventory">
+      <span id="beacon-count">0 / 5 beacons</span>
+      <span id="crystal-count">0 ember crystals</span>
+      <span id="shard-count">0 / 12 shards</span>
+    </div>
+  </div>
+
+  <div id="compass" class="panel"><div id="compass-strip"></div></div>
+
+  <div id="quest-panel" class="panel">
+    <div id="quest-title">The Five Beacons</div>
+    <div id="quest-text">Speak with Elder Mira in Emberford Village.</div>
+    <div id="quest-dist"></div>
+  </div>
+
+  <div id="map-panel" class="panel">
+    <canvas id="minimap" width="220" height="220"></canvas>
+    <div id="clock">Day 1 · 08:00</div>
+    <div id="biome">Emberford Village</div>
+  </div>
+
+  <div id="controls-hint" class="panel">
+    WASD move · Mouse drag camera · Shift sprint · Space jump<br>
+    E talk / ride / sail · F staff swing · M map · N mute
+  </div>
+  <div id="toast"></div>
+  <div id="prompt"></div>
+
+  <div id="dialogue" class="panel">
+    <div id="dialogue-name">Elder Mira</div>
+    <div id="dialogue-role">Keeper of the Beacons</div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-next">Press E to continue</div>
+  </div>
+</div>
+
+<div id="bigmap-wrap">
+  <canvas id="bigmap" width="860" height="860"></canvas>
+</div>
+
+<div id="menu">
+  <div id="menu-card">
+    <div id="menu-kicker">AN OPEN WORLD ADVENTURE</div>
+    <h1>Vale of the<br>Five Beacons</h1>
+    <p class="menu-story">The five beacons that guard the vale have gone dark, and shadow
+    wisps hunt after dusk. Cross meadow, whispering forest, gilded dunes, a mirror
+    lake and a snow peak — on foot, on horseback, or by sail — gather ember crystals,
+    help the vale folk, and kindle every beacon before the night takes the road.</p>
+    <div id="menu-features">
+      <span>🗺️ Full vale map &amp; pilgrim road</span>
+      <span>🐴 Ride Biscuit the horse</span>
+      <span>⛵ Sail Mirror Lake</span>
+      <span>🌙 Day, night, rain &amp; wisps</span>
+      <span>💬 Six vale folk to meet</span>
+      <span>◆ 12 hidden star shards</span>
+    </div>
+    <button id="start-button">Begin the journey</button>
+    <div id="menu-controls">
+      WASD move · Mouse drag to look · Shift sprint · Space jump ·
+      E talk / ride / sail · F swing staff · M map
+    </div>
+  </div>
+</div>
+
+<div id="win-screen">
+  <div id="menu-card">
+    <div id="menu-kicker">THE VALE IS LIT AGAIN</div>
+    <h1>Dawn over<br>Emberford</h1>
+    <p class="menu-story">All five beacons burn against the night. The wisps scatter,
+    the road is safe, and the vale folk will sing of the keeper who crossed
+    forest, dune, lake and snow to bring back the light.</p>
+    <div id="win-stats"></div>
+    <button id="keep-exploring">Keep exploring the vale</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
