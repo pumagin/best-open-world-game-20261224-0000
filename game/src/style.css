@@ -1,0 +1,110 @@
+/* style.css — parchment-and-ember HUD for the Vale of the Five Beacons. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #87b7d9; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #2c2113; }
+#game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#game-canvas:active { cursor: grabbing; }
+#hurt-vignette {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 5;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(190, 30, 20, 0.75) 100%);
+  transition: opacity 0.15s;
+}
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+.panel {
+  background: rgba(255, 248, 225, 0.88);
+  border: 2px solid rgba(122, 88, 40, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(30, 22, 8, 0.35);
+  padding: 10px 14px;
+}
+#status-panel { position: absolute; top: 16px; left: 16px; width: 248px; }
+#level-badge { font-weight: bold; font-size: 17px; color: #7a4a12; margin-bottom: 6px; }
+.bar-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b5322; }
+.bar { height: 14px; background: rgba(60, 42, 18, 0.35); border-radius: 7px; overflow: hidden; margin: 2px 0 7px; }
+#health-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #c93b2e, #e86a4a); transition: width 0.2s; }
+#stamina-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #3f9e4d, #79c95e); transition: width 0.12s; }
+#inventory { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; font-weight: bold; color: #5a3d14; }
+#compass { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 380px; height: 38px; padding: 6px 10px; overflow: hidden; }
+#compass-strip { position: relative; width: 100%; height: 100%; }
+.compass-mark { position: absolute; transform: translateX(-50%); font-weight: bold; font-size: 16px; color: #5a3d14; }
+.compass-objective { position: absolute; transform: translateX(-50%); top: 14px; font-size: 13px; color: #d98a00; }
+#quest-panel { position: absolute; top: 66px; left: 50%; transform: translateX(-50%); width: 430px; text-align: center; }
+#quest-title { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #a05c10; font-weight: bold; }
+#quest-text { font-size: 18px; font-weight: bold; line-height: 1.25; margin-top: 2px; }
+#quest-dist { font-size: 14px; color: #6b5322; margin-top: 2px; }
+#map-panel { position: absolute; top: 16px; right: 16px; text-align: center; padding: 10px; }
+#minimap { width: 196px; height: 196px; display: block; }
+#clock { font-weight: bold; font-size: 15px; margin-top: 6px; }
+#biome { font-size: 14px; color: #6b5322; font-style: italic; }
+#controls-hint { position: absolute; left: 16px; bottom: 16px; font-size: 13.5px; line-height: 1.45; color: #4a3818; }
+#toast {
+  position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%) translateY(12px);
+  background: rgba(44, 33, 19, 0.92); color: #ffe9b8; font-size: 19px; font-weight: bold;
+  padding: 12px 26px; border-radius: 12px; border: 2px solid #d9a441;
+  opacity: 0; transition: all 0.3s; max-width: 76%; text-align: center;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#prompt {
+  position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%);
+  background: rgba(255, 248, 225, 0.94); border: 2px solid #a05c10; border-radius: 999px;
+  padding: 8px 22px; font-size: 17px; font-weight: bold; opacity: 0; transition: opacity 0.2s;
+}
+#prompt.show { opacity: 1; }
+#dialogue {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(24px);
+  width: min(720px, 92vw); padding: 16px 24px; opacity: 0; pointer-events: none; transition: all 0.25s;
+}
+#dialogue.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#dialogue-name { font-size: 22px; font-weight: bold; color: #7a4a12; display: inline; }
+#dialogue-role { font-size: 15px; font-style: italic; color: #6b5322; display: inline; margin-left: 10px; }
+#dialogue-text { font-size: 19px; line-height: 1.45; margin-top: 6px; }
+#dialogue-next { font-size: 13px; color: #a05c10; text-align: right; margin-top: 6px; }
+#bigmap-wrap {
+  position: fixed; inset: 0; z-index: 20; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(24, 18, 8, 0.62);
+}
+#bigmap-wrap.show { display: flex; }
+#bigmap {
+  width: min(92vh, 92vw); height: min(92vh, 92vw);
+  border: 6px solid #7a5828; border-radius: 16px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  background: #58a34c;
+}
+#menu, #win-screen {
+  position: fixed; inset: 0; z-index: 30; display: flex;
+  align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(20, 32, 52, 0.25), rgba(44, 26, 8, 0.55));
+}
+#win-screen { display: none; }
+#win-screen.show { display: flex; }
+#menu.hidden { display: none; }
+#menu-card {
+  width: min(680px, 94vw); max-height: 94vh; overflow: auto; text-align: center;
+  background: rgba(255, 248, 225, 0.96); border: 3px solid #a05c10; border-radius: 20px;
+  padding: 30px 42px 26px; box-shadow: 0 24px 70px rgba(20, 14, 4, 0.55);
+}
+#menu-kicker { letter-spacing: 0.3em; font-size: 13px; font-weight: bold; color: #a05c10; }
+#menu-card h1 { font-size: 58px; line-height: 1.04; color: #4a2c0c; margin: 10px 0 14px; }
+.menu-story { font-size: 17.5px; line-height: 1.55; color: #4a3818; }
+#menu-features {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px;
+  margin: 18px 0; font-size: 15.5px; font-weight: bold; color: #6b4a16; text-align: left;
+}
+#start-button, #keep-exploring {
+  pointer-events: auto; cursor: pointer;
+  font-family: Georgia, serif; font-size: 22px; font-weight: bold; color: #fff7e0;
+  background: linear-gradient(180deg, #d98a1e, #a85c0c);
+  border: 3px solid #7a4208; border-radius: 999px; padding: 14px 44px;
+  box-shadow: 0 6px 20px rgba(122, 66, 8, 0.45);
+}
+#start-button:hover, #keep-exploring:hover { filter: brightness(1.1); }
+#menu-controls { margin-top: 14px; font-size: 14px; color: #6b5322; line-height: 1.5; }
+#win-stats { font-size: 18px; font-weight: bold; color: #6b4a16; margin: 16px 0 20px; line-height: 1.6; }
+@media (max-width: 900px) {
+  #quest-panel { width: 320px; top: 120px; }
+  #compass { width: 250px; }
+  #status-panel { width: 190px; }
+  #minimap { width: 130px; height: 130px; }
+  #menu-card h1 { font-size: 40px; }
+}
